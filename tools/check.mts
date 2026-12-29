@@ -30,7 +30,7 @@ try {
   rmSync(temp, { recursive: true });
 }
 
-const unwanted = /(^|\/)(node_modules|bin|evals|package(-lock)?\.json|tsconfig.*|Thumbs\.db|desktop\.ini|\.DS_Store|\.env.*|.*\.m?ts)(\/|$)/;
+const unwanted = /(^|\/)(node_modules|__MACOSX|bin|evals|package(-lock)?\.json|tsconfig.*|Thumbs\.db|desktop\.ini|\.DS_Store|\.env.*|.*\.m?ts|.*\.zip)(\/|$)/;
 for (const path of readdirSync(`${root}plugin`, { recursive: true, encoding: "utf8" })) {
   if (unwanted.test(path)) problems.push(`plugin/${path} should not be shipped.`);
 }
