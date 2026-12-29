@@ -17,6 +17,8 @@ const long = { day: "numeric", month: "long", year: "numeric" } as const;
 const dates: Record<string, string> = {
   travelled: words(travelled, long),
   yesterday: words(addDays(today, -1), long),
+  // Used by the deadline cases: this many days before today.
+  ...Object.fromEntries([3, 28, 29, 31].map((days) => [`days${days}`, words(addDays(today, -days), long)])),
   claimBy: words(claimBy, long),
   claimByDay: words(claimBy, { day: "numeric" }),
   claimByMonth: words(claimBy, { month: "long" }),

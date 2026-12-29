@@ -34,9 +34,25 @@ look, not a measurement. Total cost, including re-runs: 5.10 US dollars at list 
 
 These were not what the cases were testing, so the scores do not show them.
 
-## Changed since this check, not yet re-run
+## Round 2: changed and harder cases
 
-- When every fact is clear, the claim skill now gives the estimate straight away and shows the facts it
-  used. C1's marking rule was updated to expect that.
-- The appeal skill now knows eight companies' appeal routes and Transport for Wales's one-month limit.
-  C13 was added to test it.
+Run on 2026-12-29, three runs each way, 48 in all. Cost: 6.37 US dollars at list price.
+
+| Case | With plugin | Without |
+| --- | --- | --- |
+| C1 clear details, now answered straight away | 3 of 3 | 3 of 3 |
+| C13 Transport for Wales appeal limit | 3 of 3 | **0 of 3** |
+| H1 Hull Trains return, 130 minutes | 3 of 3 | **0 of 3** |
+| H2 Chiltern, 20 minutes | 3 of 3 | 3 of 3 |
+| H3 GWR, last day to claim | 3 of 3 | 3 of 3 |
+| H4 CrossCountry, 20 minutes | 3 of 3 | **1 of 3** |
+| H5 South Western, one day too late | 3 of 3 | 3 of 3 |
+| H6 refusal wrongly says the claim was late | 3 of 3 | 3 of 3 |
+| **Total** | **24 of 24** | **16 of 24** |
+
+Plain Claude does the sums and dates well. It goes wrong where a company's rules differ from the usual
+ones, and it does not say it is unsure. In the replies read, it promised 80 pounds for H1 (Hull Trains
+pays 40) and 11.25 pounds for H4 (CrossCountry pays nothing under 30 minutes).
+
+These cases were chosen to be hard, so they show where the plugin helps, not how often passengers
+would see a difference.
