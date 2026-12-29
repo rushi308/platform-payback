@@ -1,0 +1,7 @@
+node_modules/
+.build/
+.DS_Store
+# Phase 1 throwaway
+probe/
+# Written by eval runs
+evals/results/
