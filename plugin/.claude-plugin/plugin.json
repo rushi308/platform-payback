@@ -4,5 +4,10 @@
   "version": "0.1.0",
   "description": "Train late in Great Britain? See what compensation you can probably claim, get the claim ready to submit yourself, and get help if a claim is refused.",
   "author": { "name": "Rushi Patel" },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/rushi308/platform-payback",
+  "repository": "https://github.com/rushi308/platform-payback",
+  "documentationUrl": "https://github.com/rushi308/platform-payback/blob/main/plugin/README.md",
+  "supportUrl": "https://github.com/rushi308/platform-payback/blob/main/SUPPORT.md",
+  "privacyPolicyUrl": "https://github.com/rushi308/platform-payback/blob/main/PRIVACY.md"
 }

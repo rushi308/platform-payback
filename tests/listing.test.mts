@@ -33,3 +33,11 @@ test("README images and the icon exist and have alt text", () => {
   assert.equal(icon.readUInt32BE(16), icon.readUInt32BE(20));
   assert.ok(icon.readUInt32BE(16) >= 512 && icon.readUInt32BE(16) <= 2048);
 });
+
+test("listing links point to pages that exist in this repository", () => {
+  const manifest = JSON.parse(readFileSync(`${root}plugin/.claude-plugin/plugin.json`, "utf8")) as Record<string, string>;
+  for (const key of ["documentationUrl", "supportUrl", "privacyPolicyUrl"]) {
+    const [, path] = manifest[key]?.split(`${manifest.repository}/blob/main/`) ?? [];
+    assert.ok(path && existsSync(`${root}${path}`), key);
+  }
+});

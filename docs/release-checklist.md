@@ -10,7 +10,7 @@ and the portal has not been run on the new version yet.
 
 | Item | Evidence |
 | --- | --- |
-| `npm run check:release` | 36 tests pass, 29 companies, 11 verified, no stale rules, shipped files match the source |
+| `npm run check:release` | 37 tests pass, 29 companies, 11 verified, no stale rules, shipped files match the source |
 | Acceptance tests A1 to A10 | Part of the tests. They check the calculator, which is now the answer key and not in the plugin |
 | Evals without scripts | 68 of 69 runs passed. Every amount and date was right. See evals.md for the one failure |
 | `claude plugin validate ./plugin` | Passed. Also with `--strict --profile directory` |
@@ -42,7 +42,7 @@ and the portal has not been run on the new version yet.
 | Real ticket photos | Never tested. Evals can only use text |
 | Portal validation of this version, name availability, security scan, policy review | Only happen in Anthropic's portal |
 | Policy 1G, on uploaded files | Unclear whether it covers a ticket someone chooses to share. The author emailed Anthropic on 29 December 2026. No reply yet |
-| Privacy policy link | None. The README explains data use. The portal asks data-handling questions |
+| Terms of service link | Left empty. The plugin has no account or service, and the MIT licence covers its use |
 | Install line in the README | Advice from the validator. Needs a marketplace file, which this repository does not have |
 
 ## Picture against real replies

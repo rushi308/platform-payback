@@ -58,6 +58,10 @@ The current rules were checked on 29 December 2026. Anything not confirmed gets 
 Seen a rate or time limit that has changed? Email patel.rus30@gmail.com with a link to the company's page.
 Please don't send tickets or bank details.
 
+## Help and privacy
+
+See the [help page](SUPPORT.md) and the [privacy policy](PRIVACY.md).
+
 ## Independent
 
 An independent project by Rushi Patel. It is not affiliated with, or endorsed by, any train company or

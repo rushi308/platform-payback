@@ -66,10 +66,12 @@ Claude can make mistakes. Check the amount and date on the train company's site 
 - **What it saves:** nothing, unless you ask for a calendar reminder. Then Claude makes that one file for you.
 - **Bank details:** never share them in the chat. Enter them only on the train company's official site.
 
+More in the [privacy policy](https://github.com/rushi308/platform-payback/blob/main/PRIVACY.md).
+
 ## Help
 
 Email patel.rus30@gmail.com with questions, mistakes or rates that have changed. Please don't send
-tickets or bank details.
+tickets or bank details. There are answers to common problems on the [help page](https://github.com/rushi308/platform-payback/blob/main/SUPPORT.md).
 
 ## Independent
 
