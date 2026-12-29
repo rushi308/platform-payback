@@ -16,7 +16,7 @@ if (problems.length === 0) {
 }
 
 // The directory takes no scripts from an organisation that is not Verified, so allow only these.
-const allowed = /^(README\.md|LICENSE|\.claude-plugin\/(plugin\.json|icon\.png)|images\/[\w-]+\.png|skills\/[\w-]+\/(SKILL|references\/[\w-]+)\.md)$/;
+const allowed = /^(README\.md|LICENSE|\.claude-plugin\/(plugin\.json|icon\.png)|skills\/[\w-]+\/(SKILL|references\/[\w-]+)\.md)$/;
 let textBytes = 0;
 for (const path of readdirSync(`${root}plugin`, { recursive: true, encoding: "utf8" })) {
   const file = `${root}plugin/${path}`;

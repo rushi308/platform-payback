@@ -1,11 +1,11 @@
-![Platform Payback logo: a letter P that turns into a return arrow, above a yellow platform line](plugin/images/platform-payback-logo.png)
+![Platform Payback logo: a letter P that turns into a return arrow, above a yellow platform line](docs/images/platform-payback-logo.png)
 
 # Platform Payback
 
 A free Claude plugin for people in Great Britain whose train was late. It tells you what you can probably
 claim, gets the claim ready, and helps if the train company says no. You always send the claim yourself.
 
-![Four steps. 1: your train is late. 2: tell Claude and add your ticket, here an Avanti West Coast single for £62 on 5 January 2027, 42 minutes late. 3: see what you could get, about £31, with the claim-by date, claim link, wording and proof needed. 4: send the claim yourself on the train company's website. The train company makes the final decision.](plugin/images/platform-payback-how-it-works.png)
+![Four steps. 1: your train is late. 2: tell Claude and add your ticket, here an Avanti West Coast single for £62 on 5 January 2027, 42 minutes late. 3: see what you could get, about £31, with the claim-by date, claim link, wording and proof needed. 4: send the claim yourself on the train company's website. The train company makes the final decision.](docs/images/platform-payback-how-it-works.png)
 
 ## Try saying
 

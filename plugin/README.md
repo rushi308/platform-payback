@@ -1,5 +1,3 @@
-![Platform Payback logo: a letter P that turns into a return arrow, above a yellow platform line](images/platform-payback-logo.png)
-
 # Platform Payback
 
 Was your train late? Platform Payback helps you find out what you can probably claim, and gets the
@@ -19,7 +17,11 @@ write a short, honest appeal.
 
 ## How it works
 
-![Four steps. 1: your train is late. 2: tell Claude and add your ticket, here an Avanti West Coast single for £62 on 5 January 2027, 42 minutes late. 3: see what you could get, about £31, with the claim-by date, claim link, wording and proof needed. 4: send the claim yourself on the train company's website. The train company makes the final decision.](images/platform-payback-how-it-works.png)
+1. Your train is late.
+2. Tell Claude what happened and add your ticket. For example, an Avanti West Coast single for £62 on
+   5 January 2027, 42 minutes late.
+3. See what you could get, here about £31, with the claim-by date, claim link, wording and proof needed.
+4. Send the claim yourself on the train company's website. The train company makes the final decision.
 
 Rates differ between train companies. If your ticket doesn't show something Claude needs, such as the
 company or travel date, it will ask you.

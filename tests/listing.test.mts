@@ -20,14 +20,28 @@ test("README lists each company under what the calculator really gives", () => {
   assert.deepEqual(listed("Gives you a link to the company's site, but no amount yet"), names((o) => !o.verified));
 });
 
-test("README images and the icon exist and have alt text", () => {
-  const images = [...readme.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)];
+test("the icon is the plugin's only image or font, and no text points to it", () => {
+  // The directory refuses a new plugin that breaks either rule.
+  const files = readdirSync(`${root}plugin`, { recursive: true, encoding: "utf8" });
+  const media = /\.(png|jpe?g|gif|svg|webp|avif|ico|bmp|woff2?|ttf|otf|eot)\b/i;
+  assert.deepEqual(files.filter((f) => media.test(f)), [".claude-plugin/icon.png"]);
+  for (const file of files.filter((f) => /\.(md|json)$/.test(f))) {
+    const text = readFileSync(`${root}plugin/${file}`, "utf8");
+    assert.doesNotMatch(text, media, file);
+    assert.doesNotMatch(text, /!\[|<img|<svg|data:(image|font)|\bicon\b/i, file);
+  }
+});
+
+test("the repository README's pictures exist and have alt text", () => {
+  const images = [...readFileSync(`${root}README.md`, "utf8").matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)];
   assert.equal(images.length, 2);
   for (const [, alt, path] of images) {
     assert.ok(alt);
-    assert.ok(existsSync(`${root}plugin/${path}`), path);
+    assert.ok(existsSync(`${root}${path}`), path);
   }
-  // A square PNG of 512 to 2048 pixels, in the place the directory looks.
+});
+
+test("the icon is a square PNG of 512 to 2048 pixels, in the place the directory looks", () => {
   const icon = readFileSync(`${root}plugin/.claude-plugin/icon.png`);
   assert.equal(icon.toString("latin1", 1, 4), "PNG");
   assert.equal(icon.readUInt32BE(16), icon.readUInt32BE(20));
