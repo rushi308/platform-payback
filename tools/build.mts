@@ -1,10 +1,9 @@
-// Compiles src and copies the company file into each skill.
-import { cpSync, mkdirSync, rmSync } from "node:fs";
-import { compile, root, skills } from "./paths.mts";
+// Writes the company rules page into each skill, from data/operators.json.
+import { readFileSync, writeFileSync } from "node:fs";
+import { validateOperators } from "../src/validate.mts";
+import { root, rulesFile, skills } from "./paths.mts";
+import { rulesPage } from "./rules.mts";
 
-for (const skill of skills) {
-  rmSync(`${skill}/scripts`, { recursive: true, force: true });
-  compile(`${skill}/scripts`);
-  mkdirSync(`${skill}/assets`, { recursive: true });
-  cpSync(`${root}data/operators.json`, `${skill}/assets/operators.json`);
-}
+const { operators, problems } = validateOperators(JSON.parse(readFileSync(`${root}data/operators.json`, "utf8")));
+if (problems.length > 0) throw new Error(problems.join("\n"));
+for (const skill of skills) writeFileSync(`${skill}/${rulesFile}`, rulesPage(operators));

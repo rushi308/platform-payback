@@ -1,9 +1,9 @@
-// Usage: node cli.mjs lookup|estimate|calendar, with the facts on stdin.
+// The answer key: works out what Claude should say. It is not part of the plugin.
+// Usage: node src/cli.mts lookup|estimate, with the facts on stdin.
 // Facts are name=value lines or one JSON object. This script reads its own company file,
 // writes no files and makes no network calls.
 import { readFileSync } from "node:fs";
 import { estimate, lookup } from "./calculate.mts";
-import { buildCalendar } from "./calendar.mts";
 import type { Operator } from "./types.mts";
 import { validateOperators } from "./validate.mts";
 
@@ -39,7 +39,7 @@ function parseInput(text: string): unknown {
 function loadOperators(): Operator[] {
   let data: unknown;
   try {
-    data = JSON.parse(readFileSync(new URL("../assets/operators.json", import.meta.url), "utf8"));
+    data = JSON.parse(readFileSync(new URL("../data/operators.json", import.meta.url), "utf8"));
   } catch {
     fail("The company file could not be read.");
   }
@@ -51,23 +51,9 @@ function loadOperators(): Operator[] {
 const print = (result: unknown) => process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 
 const action = process.argv[2];
-if (action !== "lookup" && action !== "estimate" && action !== "calendar") {
-  fail("Choose lookup, estimate or calendar.");
-}
+if (action !== "lookup" && action !== "estimate") fail("Choose lookup or estimate.");
 
 const input = parseInput(readFileSync(0, "utf8"));
 const operators = loadOperators();
 
-if (action === "lookup") {
-  print(lookup(input, operators));
-} else {
-  const result = estimate(input, operators);
-  if (action === "estimate") {
-    print(result);
-  } else if (result.status === "likely") {
-    const { today } = input as { today: string };
-    process.stdout.write(buildCalendar({ ...result, today }));
-  } else {
-    fail(`No reminder made: ${result.status}.`);
-  }
-}
+print(action === "lookup" ? lookup(input, operators) : estimate(input, operators));

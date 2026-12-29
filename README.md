@@ -26,13 +26,14 @@ It is not in Anthropic's plugin directory yet. Until then, download this reposit
 
 ## How it is built
 
-Claude handles the conversation. A small TypeScript calculator handles the money, dates and rules, so
-amounts are not guessed. It makes no internet connections and saves nothing.
+The plugin is written instructions and a page of checked company rules, with no code. Claude reads the rules
+and does the sum. A small TypeScript calculator, which is not part of the plugin, is the answer key: the
+tests use it to check the rules page, and to set the right answers for the test conversations.
 
 | Folder | What is in it |
 | --- | --- |
-| `plugin/` | What people install: two skills, the compiled calculator, the company rules |
-| `src/` | Calculator source |
+| `plugin/` | What people install: two skills and the company rules |
+| `src/` | The calculator used as the answer key |
 | `data/operators.json` | Company rules. Edit this copy only |
 | `tests/` | Automatic tests |
 | `evals/` | Test conversations, run with and without the plugin |
@@ -42,8 +43,8 @@ You need Node.js 24 to work on it.
 
 ```sh
 npm ci                  # install the development tools
-npm run build           # compile, and copy the rules into the plugin
-npm run check           # types, tests, and that the plugin matches the source
+npm run build           # write the rules page into the plugin
+npm run check           # types, tests, and that the plugin matches the data
 npm run check:release   # the same, and fails if any rule is over 90 days old
 ```
 

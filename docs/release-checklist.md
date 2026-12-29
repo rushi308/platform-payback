@@ -3,30 +3,33 @@
 Checked on 29 December 2026 against the plugin pre-submission checklist at
 https://claude.com/docs/plugins/pre-submission-checklist. Nothing has been submitted.
 
+The portal was tried on commit 8a2abca and blocked the plugin for holding scripts. They have since been removed,
+and the portal has not been run on the new version yet.
+
 ## Passed
 
 | Item | Evidence |
 | --- | --- |
-| `npm run check:release` | 34 tests pass, 29 companies, 11 verified, no stale rules, shipped files match the source |
-| Acceptance tests A1 to A10 | Part of the 34 |
+| `npm run check:release` | 36 tests pass, 29 companies, 11 verified, no stale rules, shipped files match the source |
+| Acceptance tests A1 to A10 | Part of the tests. They check the calculator, which is now the answer key and not in the plugin |
 | `claude plugin validate ./plugin` | Passed. Also with `--strict --profile directory` |
 | GitHub check on the last Phase 5 commit | Passed. Later commits have not been pushed |
 | Manifest, name format, description, author, version | Validator found nothing to report |
 | README of at least 40 words, and a licence | About 690 words. MIT licence file included |
-| Icon | Square PNG, 1024 pixels, 39 KB |
-| README images | Markdown syntax with alt text. Not mentioned in skills or scripts |
-| File types and sizes | Text and PNG only. 23 files, largest 288 KB (an image). Largest other file 20 KB |
+| Icon | Square PNG, 1024 pixels, 39 KB, now at `.claude-plugin/icon.png` as the portal asked |
+| README images | Markdown syntax with alt text. Not mentioned in the skills |
+| File types and sizes | Only Markdown, the licence, plugin.json and PNG. 14 files. `npm run check` fails if anything else is added |
 | No system files, symbolic links, submodules, `.gitattributes` or `bin/` | None found |
 | No secrets or personal data | Only the support email the author chose to publish. Image metadata holds only Claude's content credentials |
 | No packages, launchers, servers, hooks or agents | None in the plugin |
-| Scripts | Readable. They read one data file, and make no network calls and write no files |
+| Scripts | None. Claude works out the amount and date from the rules page |
 | Three example prompts, support contact, independence statement | In the README |
 
 ## App tests
 
 | Where | Result |
 | --- | --- |
-| claude.ai chat, 29 December 2026 | Reported by the author: Avanti single, 62 pounds, 42 minutes, travelled 1 December 2026 gave 31.00 pounds, claim by 2026-12-29, last day true. The same facts give the same result here |
+| claude.ai chat, 29 December 2026 | Reported by the author: Avanti single, 62 pounds, 42 minutes, travelled 1 December 2026 gave 31.00 pounds, claim by 2026-12-29, last day true. **This was the older version with scripts** |
 | Web | Not confirmed |
 | Desktop | Not confirmed |
 | Phone | Not confirmed |
@@ -35,10 +38,10 @@ https://claude.com/docs/plugins/pre-submission-checklist. Nothing has been submi
 
 | Item | Detail |
 | --- | --- |
-| Evals C2 to C12 | Passed earlier, but not run again since the last skill changes. C1, C13 and H1 to H6 were |
+| Evals | All 23 passed once without scripts. Second and third runs were cut short by a usage limit. See evals.md |
 | Real ticket photos | Never tested. Evals can only use text |
-| Portal validation, name availability, security scan, policy review | Only happen in Anthropic's portal |
-| Policy 1G, on uploaded files | Unclear whether it covers a ticket someone chooses to share. Ask Anthropic |
+| Portal validation of this version, name availability, security scan, policy review | Only happen in Anthropic's portal |
+| Policy 1G, on uploaded files | Unclear whether it covers a ticket someone chooses to share. The author emailed Anthropic on 29 December 2026. No reply yet |
 | Privacy policy link | None. The README explains data use. The portal asks data-handling questions |
 | Install line in the README | Advice from the validator. Needs a marketplace file, which this repository does not have |
 

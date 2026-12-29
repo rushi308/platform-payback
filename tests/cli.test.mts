@@ -1,22 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { after, test } from "node:test";
-import { fileURLToPath } from "node:url";
-
-// Runs the shipped files, from a copy of the skill folder alone, as chat does.
-const skill = fileURLToPath(new URL("../plugin/skills/claim-train-delay", import.meta.url));
-const temp = mkdtempSync(join(tmpdir(), "payback-"));
-cpSync(skill, join(temp, "skill"), { recursive: true });
-after(() => rmSync(temp, { recursive: true }));
+import { test } from "node:test";
+import { root } from "../tools/paths.mts";
 
 const run = (action: string, input: string) => {
-  const { status, stdout, stderr } = spawnSync("node", [join(temp, "skill/scripts/cli.mjs"), action], {
+  const { status, stdout, stderr } = spawnSync("node", [`${root}src/cli.mts`, action], {
     input,
     encoding: "utf8",
-    cwd: temp,
   });
   return { status, stdout, stderr };
 };
@@ -65,12 +55,6 @@ test("malformed input fails without repeating it", () => {
   assert.notEqual(run("constructor", lines).status, 0);
 });
 
-test("lookup and calendar", () => {
+test("lookup finds a company by name", () => {
   assert.equal(JSON.parse(run("lookup", "operatorId=Avanti\n").stdout).status, "found");
-  const calendar = run("calendar", lines);
-  assert.equal(calendar.status, 0);
-  assert.match(calendar.stdout, /^BEGIN:VCALENDAR\r\n[\s\S]*DTSTART;VALUE=DATE:20270202/);
-  const late = run("calendar", lines.replace("today=2027-01-06", "today=2027-03-06"));
-  assert.notEqual(late.status, 0);
-  assert.equal(late.stdout, "");
 });

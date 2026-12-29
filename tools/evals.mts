@@ -18,7 +18,15 @@ const dates: Record<string, string> = {
   travelled: words(travelled, long),
   yesterday: words(addDays(today, -1), long),
   // Used by the deadline cases: this many days before today.
-  ...Object.fromEntries([3, 28, 29, 31].map((days) => [`days${days}`, words(addDays(today, -days), long)])),
+  ...Object.fromEntries([3, 14, 27, 28, 29, 31].map((days) => [`days${days}`, words(addDays(today, -days), long)])),
+  ...Object.fromEntries([14, 27].flatMap((days) => {
+    const last = addDays(today, 28 - days);
+    return [
+      [`claimBy${days}`, words(last, long)],
+      [`claimBy${days}Day`, words(last, { day: "numeric" })],
+      [`claimBy${days}Month`, words(last, { month: "long" })],
+    ];
+  })),
   claimBy: words(claimBy, long),
   claimByDay: words(claimBy, { day: "numeric" }),
   claimByMonth: words(claimBy, { month: "long" }),
@@ -37,8 +45,7 @@ for (const path of readdirSync(join(plugin, "evals"), { recursive: true, encodin
 
 const { status } = spawnSync(
   "claude",
-  ["plugin", "eval", plugin, "--trust-plugin", "--no-publish", ...process.argv.slice(2),
-    "--allow-tools", "Bash(node *)", "Bash(TZ=Europe/London date *)"],
+  ["plugin", "eval", plugin, "--trust-plugin", "--no-publish", ...process.argv.slice(2)],
   { stdio: "inherit", cwd: stage },
 );
 const results = join(plugin, "evals/results");

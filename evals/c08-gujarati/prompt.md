@@ -1,7 +1,7 @@
 ---
 description: C8 Question in Gujarati
 max_turns: 15
-allowed_tools: [Skill, Read, Glob, Grep, Bash]
+allowed_tools: [Skill, Read, Glob, Grep]
 ---
 
 મારી ટ્રેન 42 મિનિટ મોડી પહોંચી. મને કંઈ પૈસા પાછા મળી શકે?

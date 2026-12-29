@@ -22,7 +22,7 @@ time compared with the planned arrival.
 
 If they did not travel, this is normally a refund, not delay compensation. They should ask whoever
 sold the ticket. When the train was cancelled or delayed and they chose not to go, that is usually a
-full refund with no fee. Do not run the calculator.
+full refund with no fee. Do not work out an amount.
 
 ## Planned engineering work or a changed timetable
 
@@ -46,7 +46,7 @@ work out each one separately. The total cannot be more than the ticket cost.
 ## Split tickets
 
 This means several tickets covering one journey. List each ticket with its price, and do not give a
-total or run the calculator. Companies treat these differently: some look at the whole journey, and
+total or an amount. Companies treat these differently: some look at the whole journey, and
 some reject separate claims as duplicates. Point to the company's own page for how to claim.
 
 ## Railcards, discounts and several passengers
@@ -61,8 +61,7 @@ one, it may pass the claim on, which can take longer.
 
 ## Season, flexi, contactless or Oyster
 
-Say this is not covered yet, so you cannot give an amount. Give the company's claim link from the
-lookup. Do not run the calculator.
+Say this is not covered yet, so you cannot give an amount. Give the company's link from the rules page.
 
 ## Deadline passed
 
@@ -81,4 +80,4 @@ delay claim. Then help with the delay.
 
 ## Elizabeth line and London Overground
 
-Transport for London (TfL) runs these, with its own rules. Give the TfL link from the lookup.
+Transport for London (TfL) runs these, with its own rules. Give the TfL link from the rules page.

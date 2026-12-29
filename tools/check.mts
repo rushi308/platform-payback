@@ -1,39 +1,32 @@
-// Confirms the shipped files match their source and the plugin folder holds nothing extra.
+// Confirms the shipped rules match the data and the plugin holds only files the directory accepts.
 // With --release, also fails if any rule in use is out of date.
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { daysBetween, STALE_AFTER_DAYS } from "../src/calculate.mts";
 import { validateOperators } from "../src/validate.mts";
-import { compile, root, skills } from "./paths.mts";
+import { root, rulesFile, skills } from "./paths.mts";
+import { rulesPage } from "./rules.mts";
 
-const data = readFileSync(`${root}data/operators.json`, "utf8");
-const { operators, problems } = validateOperators(JSON.parse(data));
+const { operators, problems } = validateOperators(JSON.parse(readFileSync(`${root}data/operators.json`, "utf8")));
 
-const temp = mkdtempSync(join(tmpdir(), "payback-build-"));
-try {
-  compile(temp);
-  const expected = readdirSync(temp).sort();
+if (problems.length === 0) {
+  const page = rulesPage(operators);
   for (const skill of skills) {
-    const actual = readdirSync(`${skill}/scripts`).sort();
-    if (actual.join() !== expected.join()) problems.push(`${skill}/scripts has the wrong files. Run npm run build.`);
-    for (const file of expected.filter((name) => actual.includes(name))) {
-      if (readFileSync(join(temp, file), "utf8") !== readFileSync(`${skill}/scripts/${file}`, "utf8")) {
-        problems.push(`${skill}/scripts/${file} does not match src. Run npm run build.`);
-      }
-    }
-    if (readFileSync(`${skill}/assets/operators.json`, "utf8") !== data) {
-      problems.push(`${skill}/assets/operators.json is out of date. Run npm run build.`);
-    }
+    if (readFileSync(`${skill}/${rulesFile}`, "utf8") !== page) problems.push(`${skill}/${rulesFile} is out of date. Run npm run build.`);
   }
-} finally {
-  rmSync(temp, { recursive: true });
 }
 
-const unwanted = /(^|\/)(node_modules|__MACOSX|bin|evals|package(-lock)?\.json|tsconfig.*|Thumbs\.db|desktop\.ini|\.DS_Store|\.env.*|.*\.m?ts|.*\.zip)(\/|$)/;
+// The directory takes no scripts from an organisation that is not Verified, so allow only these.
+const allowed = /^(README\.md|LICENSE|\.claude-plugin\/(plugin\.json|icon\.png)|images\/[\w-]+\.png|skills\/[\w-]+\/(SKILL|references\/[\w-]+)\.md)$/;
+let textBytes = 0;
 for (const path of readdirSync(`${root}plugin`, { recursive: true, encoding: "utf8" })) {
-  if (unwanted.test(path)) problems.push(`plugin/${path} should not be shipped.`);
+  const file = `${root}plugin/${path}`;
+  if (statSync(file).isDirectory()) continue;
+  if (!allowed.test(path)) problems.push(`plugin/${path} should not be shipped.`);
+  if (path.endsWith(".png")) continue;
+  textBytes += statSync(file).size;
+  if (readFileSync(file, "utf8").startsWith("#!")) problems.push(`plugin/${path} looks like a script.`);
 }
+if (textBytes > 500 * 1024) problems.push("Files other than images are over 500 KiB together.");
 
 if (process.argv.includes("--release")) {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());

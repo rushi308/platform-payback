@@ -56,3 +56,21 @@ pays 40) and 11.25 pounds for H4 (CrossCountry pays nothing under 30 minutes).
 
 These cases were chosen to be hard, so they show where the plugin helps, not how often passengers
 would see a difference.
+
+## Round 3: no scripts in the plugin
+
+Anthropic's portal does not accept scripts from an organisation that is not Verified. The scripts were
+removed, and Claude now does the sums from the same rules. The calculator is the answer key.
+
+Three new cases, S1 to S3, test awkward prices and dates: one eighth of 137.45 pounds, a quarter of 23.35
+pounds, and half of an 86.90 pound return, each with its last day to claim.
+
+Run on 2026-12-29 with the plugin only. Cost: 4.86 US dollars at list price.
+
+| Run | Result |
+| --- | --- |
+| All 23 cases, once each | 23 of 23 passed |
+| Second and third runs | Stopped early by the account's 5-hour usage limit. The 12 that finished all passed |
+
+So 35 of 35 finished runs passed. C1, C2, C3, H1 and S1 have three runs, H2 and S2 have two, and the other
+16 have one. **The remaining runs still need doing.** One run each is not enough to show that the sums are reliable.

@@ -53,7 +53,7 @@ site.
 - Send a claim or an appeal for you, or promise that you will be paid.
 - Help with flights, buses, or trains outside Great Britain.
 
-It can make mistakes. Check the amount and date on the train company's site before you rely on them.
+Claude can make mistakes. Check the amount and date on the train company's site before you rely on them.
 
 ## Your information
 
@@ -61,9 +61,8 @@ It can make mistakes. Check the amount and date on the train company's site befo
   any refusal email. It is told not to search your other files, email, chats or memory.
 - **Where it goes:** your messages and tickets go to Claude, like anything else you share in a chat, and
   Anthropic's privacy terms apply. Platform Payback has no server of its own and sends nothing to its author.
-- **What it runs:** small scripts that work out the amount and dates. They need Node.js, make no
-  internet connections and save nothing. If they can't run, Claude does the sum from the same rules and
-  shows its working.
+- **What it runs:** nothing. It is a set of written instructions and checked company rules. Claude works
+  out the amount and date from them, and shows the sum.
 - **What it saves:** nothing, unless you ask for a calendar reminder. Then Claude makes that one file for you.
 - **Bank details:** never share them in the chat. Enter them only on the train company's official site.
 

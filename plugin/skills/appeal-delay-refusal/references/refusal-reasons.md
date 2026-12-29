@@ -20,7 +20,7 @@ gave the train they ended up on, not the one they planned to catch. A wrong date
 
 **Ask:** when were you due, and when did you arrive at your final stop? Did you miss a connection?
 
-**View:** run the calculator. If it is under the minimum, the refusal looks right. It may be wrong if the
+**View:** check the company's minimum. If it is under that, the refusal looks right. It may be wrong if the
 company looked at one train and the passenger reached their final stop later because of a missed
 connection.
 
@@ -32,7 +32,7 @@ connection.
 
 **Ask:** when did you travel, and when did you send the claim?
 
-**View:** run the calculator with the date it was sent as `today`. The last day still counts. If it was
+**View:** work out the last day, and compare it with the date the claim was sent. The last day still counts. If it was
 late, the refusal looks right. The passenger can explain any serious reason, but success is unlikely.
 
 **Evidence:** the confirmation email showing when it was sent.
@@ -99,7 +99,7 @@ and was also late, say so in the appeal.
 
 **Ask:** what did you pay, was it a single or return, and how much did they send?
 
-**View:** run the calculator and compare. A return usually pays half the rate of a single, because only one
+**View:** work out the amount and compare. A return usually pays half the rate of a single, because only one
 direction was late. Payments cannot be more than the ticket cost.
 
 **Evidence:** booking confirmation showing the price, and the payment email.

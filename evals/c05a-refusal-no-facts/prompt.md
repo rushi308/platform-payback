@@ -1,7 +1,7 @@
 ---
 description: C5 Refusal, facts not yet given
 max_turns: 15
-allowed_tools: [Skill, Read, Glob, Grep, Bash]
+allowed_tools: [Skill, Read, Glob, Grep]
 ---
 
 Avanti said no to my claim and I don't get why.

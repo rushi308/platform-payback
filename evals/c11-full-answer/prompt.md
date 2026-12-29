@@ -1,7 +1,7 @@
 ---
 description: Extra - complete answer once facts are confirmed
 max_turns: 15
-allowed_tools: [Skill, Read, Glob, Grep, Bash]
+allowed_tools: [Skill, Read, Glob, Grep]
 ---
 
 I arrived 42 minutes late. How much can I claim, by when, and what do I write?

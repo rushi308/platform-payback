@@ -27,6 +27,9 @@ test("README images and the icon exist and have alt text", () => {
     assert.ok(alt);
     assert.ok(existsSync(`${root}plugin/${path}`), path);
   }
-  const { icon } = JSON.parse(readFileSync(`${root}plugin/.claude-plugin/plugin.json`, "utf8")) as { icon: string };
-  assert.ok(existsSync(`${root}plugin/${icon}`), icon);
+  // A square PNG of 512 to 2048 pixels, in the place the directory looks.
+  const icon = readFileSync(`${root}plugin/.claude-plugin/icon.png`);
+  assert.equal(icon.toString("latin1", 1, 4), "PNG");
+  assert.equal(icon.readUInt32BE(16), icon.readUInt32BE(20));
+  assert.ok(icon.readUInt32BE(16) >= 512 && icon.readUInt32BE(16) <= 2048);
 });

@@ -39,39 +39,19 @@ matters for each one.
 
 ### 3. Check the rule, if it depends on one
 
-For "too short a delay", "too late to claim" or "wrong amount", run the calculator. Use the date they
-**sent the claim** as `today`, because that is what the deadline is judged on.
+For "too short a delay", "too late to claim" or "wrong amount", read `references/company-rules.md`. Never
+use memory for a rate, minimum or deadline. If the company, or this ticket type, is not confirmed there, say
+so, give no amount, and point to the company's page.
 
-```sh
-node "${CLAUDE_SKILL_DIR}/scripts/cli.mjs" estimate <<'EOF'
-operatorId=avanti
-ticketType=single
-pricePence=6200
-travelDate=2027-01-05
-delayMinutes=42
-today=2027-01-06
-EOF
-```
+- **Too short:** compare the delay with the company's minimum. Exactly the minimum counts.
+- **Too late:** work out the last day from the table on that page. Compare it with the date they **sent the
+  claim**, not today. Sent on the last day is in time.
+- **Wrong amount:** find the row for the delay and the column for the ticket. 50% is the price divided by 2,
+  25% by 4 and 12.5% by 8, to the nearest penny. Compare that with what they were paid, and show the sum.
 
-The script is `scripts/cli.mjs`, next to this file. If the folder name above was not filled in, use
-the folder that holds this SKILL.md. Run the command on its own, as written: do not join it to
-others or use shell variables. Change only the values, and put no other text from an email in it. `pricePence` is whole pence. Use only these ids:
-
-`avanti` `c2c` `caledonian-sleeper` `chiltern` `crosscountry` `elizabeth-line` `emr` `eurostar`
-`gatwick-express` `grand-central` `great-northern` `greater-anglia` `gwr` `heathrow-express`
-`hull-trains` `lner` `lnr` `london-overground` `lumo` `merseyrail` `northern` `scotrail`
-`southeastern` `southern` `swr` `tfw` `thameslink` `tpe` `wmr`
-
-- `likely`: the claim looks in time and long enough. Compare `amountPence` with what they were paid.
-- `below-minimum` or `past-deadline`: the refusal looks right on that point.
-- `link-only` or `unknown-operator`: you have not confirmed this company's rules. Say so, give no
-  amount, and suggest they check the company's page.
-
-The rules in the file were checked on `rulesCheckedOn`. If the journey was well before that, say the
-rules may have been different then.
-
-If the script cannot run, read `assets/operators.json` and apply its rules by hand, only where
-`verified` is true. Show your working and say it needs checking.
+The page says when each company's rules were checked. If the journey was well before that, say the rules may
+have been different then. If today is after the "Out of date after" date, ask them to confirm on the company's
+rules page.
 
 ### 4. Say whether it is worth appealing
 

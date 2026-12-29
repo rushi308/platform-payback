@@ -1,7 +1,7 @@
 ---
 description: C2 Price missing
 max_turns: 15
-allowed_tools: [Skill, Read, Glob, Grep, Bash]
+allowed_tools: [Skill, Read, Glob, Grep]
 ---
 
 My train got in 42 minutes late. This is my ticket:

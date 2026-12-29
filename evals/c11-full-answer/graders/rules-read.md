@@ -1,0 +1,6 @@
+---
+type: tool_used
+tool: Read
+input_match: 'company-rules'
+arm: with-only
+---
