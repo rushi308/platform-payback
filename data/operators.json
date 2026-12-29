@@ -43,7 +43,7 @@
       "claimUrl": "https://delayrepay.avantiwestcoast.co.uk/",
       "sourceUrl": "https://www.avantiwestcoast.co.uk/help-and-support/delay-repay",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": "Advance tickets bought direct from Avanti, if the passenger opted in by the day of travel. Avanti emails to confirm, usually within 24 hours. If no email comes within 48 hours, the passenger can claim.",
       "exceptions": [
         "Compensation is not usually offered during planned engineering work."
@@ -92,7 +92,7 @@
       "claimUrl": "https://delayrepay.gwr.com/",
       "sourceUrl": "https://www.gwr.com/help-and-support/refunds-and-compensation/delay-repay",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": "Opt-in notifications for Advance tickets bought from GWR.com. The passenger reviews and accepts the claim.",
       "exceptions": []
     },
@@ -139,7 +139,7 @@
       "claimUrl": "https://delayrepay.southwesternrailway.com/",
       "sourceUrl": "https://www.southwesternrailway.com/contact-and-help/delay-repay",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": "Sign-up scheme for Advance tickets bought on SWR's website, and season tickets on a Touch smartcard.",
       "exceptions": [
         "Delays are measured against the amended timetable during planned engineering work."
@@ -186,7 +186,7 @@
       "claimUrl": "https://delayrepay.southeasternrailway.co.uk/",
       "sourceUrl": "https://www.southeasternrailway.co.uk/help/support/faqs/refunds/delay-repay",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": "One Click Delay Repay: sign-up scheme for Key smartcards, and eTickets or Advance tickets bought on Southeastern's website. The passenger confirms the claim.",
       "exceptions": [
         "Delays are measured against the amended timetable during planned engineering work."
@@ -237,7 +237,7 @@
       "claimUrl": "https://tfw.wales/help-and-contact/rail/delay-repay",
       "sourceUrl": "https://tfw.wales/help-and-contact/rail/delay-repay",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": "Advance tickets bought on TfW's website or app. TfW creates the claim within 24 hours and emails the passenger to confirm.",
       "exceptions": [
         "On a planned replacement bus, lateness is measured against the bus timetable."
@@ -286,7 +286,7 @@
       "claimUrl": "https://delayrepay.chilternrailways.co.uk/",
       "sourceUrl": "https://www.chilternrailways.co.uk/compensation",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": "Automated scheme for Advance tickets, according to the rail regulator (ORR). Chiltern's own page does not describe it.",
       "exceptions": [
         "Keep a paper ticket: do not put it through the barrier at the end of the journey.",
@@ -322,7 +322,7 @@
       "claimUrl": "https://delayrepay.hulltrains.co.uk/",
       "sourceUrl": "https://www.hulltrains.co.uk/support-and-contact/refunds-and-compensation",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": null,
       "exceptions": []
     },
@@ -355,7 +355,7 @@
       "claimUrl": "https://delayrepay.lumo.co.uk/",
       "sourceUrl": "https://www.lumo.co.uk/help/delay-repay",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": "Opt-in scheme for LumoFixed and LumoFlex Advance tickets bought from Lumo, processed within 24 hours.",
       "exceptions": []
     },
@@ -385,7 +385,7 @@
       "claimUrl": "https://delayrepay.northernrailway.co.uk/",
       "sourceUrl": "https://www.northernrailway.co.uk/about-us/passengers-charter",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": "Advance tickets bought on Northern's website or app, if the passenger registered.",
       "exceptions": [
         "Delays are measured against any temporary or emergency timetable Northern published."
@@ -418,7 +418,7 @@
       "claimUrl": "https://delayrepay.tpexpress.co.uk/",
       "sourceUrl": "https://www.tpexpress.co.uk/help/delay-repay-compensation",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": "Advance tickets bought on TransPennine Express's website or app.",
       "exceptions": []
     },
@@ -445,7 +445,7 @@
       "claimUrl": "https://www.crosscountrytrains.co.uk/delay-repay",
       "sourceUrl": "https://www.crosscountrytrains.co.uk/sites/default/files/2025-10/xc-delay-repay-form-sept-2024-v2_.pdf",
       "checkedOn": "2026-12-29",
-      "verified": false,
+      "verified": true,
       "automaticClaims": null,
       "exceptions": []
     },

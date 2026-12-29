@@ -1,0 +1,22 @@
+{
+  "name": "platform-payback-dev",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Source, tests and tools for the Platform Payback Claude plugin",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node tools/build.mts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'tests/*.test.mts'",
+    "check": "npm run typecheck && npm test && node tools/check.mts",
+    "check:release": "npm run check && node tools/check.mts --release"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3"
+  }
+}

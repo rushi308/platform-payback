@@ -1,8 +1,8 @@
 # Train company rules: findings
 
-Checked on 2026-12-29, using each company's own website. **Nothing is approved yet.** Every
-company in `data/operators.json` has `verified: false`, so the plugin gives links only.
-Only Rushi can approve a change to `true`.
+Checked on 2026-12-29, using each company's own website. The approved
+companies are listed under "Approvals"; every other company gives a link only. Only Rushi can
+approve changing `verified` to `true`.
 
 Rates below are a share of the full price paid. "Standard 15" means single 25 / 50 / 100 / 100%
 and return 12.5 / 25 / 50 / 100% for 15–29, 30–59, 60–119 and 120+ minutes.
@@ -100,4 +100,8 @@ does not close the gaps. For companies whose sites refused access it lists:
 
 ## Approvals
 
-None yet.
+Approved by Rushi on 2026-12-29:
+
+- Singles and returns: Avanti, GWR, South Western, Southeastern, Transport for Wales, Chiltern,
+  Hull Trains, Lumo.
+- Singles only: Northern, TransPennine Express, CrossCountry. Returns give a link only.
