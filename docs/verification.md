@@ -51,6 +51,37 @@ page, because the exact claim page could not be confirmed.
 | Heathrow Express | Contact page loads. States compensation after 30 minutes. |
 | Eurostar | Refused access; link not confirmed. |
 
+## Season tickets and processing times (Group 1)
+
+For reference only: season tickets are not in version 1, and these figures are not in the data file.
+Rates are a share of one single journey, worked out from the season ticket price.
+
+| Company | 15–29 | 30–59 | 60–119 | 120+ | Latest published average | Period |
+| --- | --- | --- | --- | --- | --- | --- |
+| Avanti | 25% | 50% | 100% | 100% | 2.89 working days | 18 Oct – 14 Nov 2026 |
+| GWR | 25% | 50% | 100% | 200% | 6.9 days | 18 Oct – 14 Nov 2026 |
+| South Western | 25% | 50% | 100% | 200% | 2.71 working days | 15 Nov – 12 Dec 2026 |
+| Southeastern | 25% | 50% | 100% | 200% | 4.35 working days | Period 7, 2026/27 (dates misprinted on the page) |
+| Transport for Wales | not stated | not stated | not stated | not stated | 4 days | Period 5, 2026/27 |
+| Chiltern | 25% | 50% | 100% | 200% | none found | – |
+| Hull Trains | none | 50% | 100% | 100% | 3, 3 and 2 days | July – October 2025 |
+| Lumo | none | 50% | 100% | 100% | none found; aims for 20 working days | – |
+
+South Western publishes its rates as a share of a return journey (12.5 / 25 / 50 / 100%). They are
+doubled here so the companies can be compared. "200%" means the cost of a return journey.
+
+## Cross-check with the rail regulator
+
+ORR's [October 2026 factsheet](https://dataportal.orr.gov.uk/media/52abf1ay/delay-compensation-claims-factsheet-2026-27-rail-periods-01-04.pdf)
+lists each company's scheme. It agrees with every minimum recorded above, and says 99.1% of claims
+were closed within 20 working days from April to July 2026. It gives no rates or deadlines, so it
+does not close the gaps. For companies whose sites refused access it lists:
+
+- 15 minutes: Greater Anglia, East Midlands, West Midlands Trains, and Greater Thameslink Railway
+  (Southern, Thameslink, Great Northern and Gatwick Express).
+- 30 minutes: LNER, ScotRail.
+- Own scheme, not Delay Repay: Grand Central (60+ minutes), Merseyrail (30+ minutes).
+
 ## Differences from the starting table
 
 - Chiltern pays from 15 minutes, not 30.
