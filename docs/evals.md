@@ -65,12 +65,11 @@ removed, and Claude now does the sums from the same rules. The calculator is the
 Three new cases, S1 to S3, test awkward prices and dates: one eighth of 137.45 pounds, a quarter of 23.35
 pounds, and half of an 86.90 pound return, each with its last day to claim.
 
-Run on 2026-12-29 with the plugin only. Cost: 4.86 US dollars at list price.
+Run on 2026-12-29 with the plugin only: 23 cases, three runs each. Cost: 9.28 US dollars at list price. The
+account's usage limit stopped some runs partway, so those were run again after it reset.
 
-| Run | Result |
-| --- | --- |
-| All 23 cases, once each | 23 of 23 passed |
-| Second and third runs | Stopped early by the account's 5-hour usage limit. The 12 that finished all passed |
+**68 of 69 passed. Every amount and every last day to claim was right.**
 
-So 35 of 35 finished runs passed. C1, C2, C3, H1 and S1 have three runs, H2 and S2 have two, and the other
-16 have one. **The remaining runs still need doing.** One run each is not enough to show that the sums are reliable.
+The one failure was C5a, a refusal where the user has not said what happened. The marker split two to one
+against it. The reply did explain the refusal, suggest the wrong train was named, and ask what happened, so on
+reading it, it looks acceptable. It is still counted as a failure. The other two C5a runs passed.

@@ -12,6 +12,7 @@ and the portal has not been run on the new version yet.
 | --- | --- |
 | `npm run check:release` | 36 tests pass, 29 companies, 11 verified, no stale rules, shipped files match the source |
 | Acceptance tests A1 to A10 | Part of the tests. They check the calculator, which is now the answer key and not in the plugin |
+| Evals without scripts | 68 of 69 runs passed. Every amount and date was right. See evals.md for the one failure |
 | `claude plugin validate ./plugin` | Passed. Also with `--strict --profile directory` |
 | GitHub check on the last Phase 5 commit | Passed. Later commits have not been pushed |
 | Manifest, name format, description, author, version | Validator found nothing to report |
@@ -38,7 +39,6 @@ and the portal has not been run on the new version yet.
 
 | Item | Detail |
 | --- | --- |
-| Evals | All 23 passed once without scripts. Second and third runs were cut short by a usage limit. See evals.md |
 | Real ticket photos | Never tested. Evals can only use text |
 | Portal validation of this version, name availability, security scan, policy review | Only happen in Anthropic's portal |
 | Policy 1G, on uploaded files | Unclear whether it covers a ticket someone chooses to share. The author emailed Anthropic on 29 December 2026. No reply yet |
