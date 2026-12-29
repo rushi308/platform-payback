@@ -1,0 +1,8 @@
+{
+  "name": "platform-payback",
+  "displayName": "Platform Payback",
+  "version": "0.1.0",
+  "description": "Train late in Great Britain? See what compensation you can probably claim, get the claim ready to submit yourself, and get help if a claim is refused.",
+  "author": { "name": "Rushi Patel" },
+  "license": "MIT"
+}
