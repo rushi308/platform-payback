@@ -1,6 +1,6 @@
 ---
 name: claim-train-delay
-description: Helps passengers in Great Britain claim compensation when their train was late or cancelled. Works out what they can probably claim under Delay Repay or a similar scheme, the last day to claim, and the text and evidence they need. Use when someone says things like "my train was late", "train delayed", "can I get a refund or compensation", "Delay Repay", "I missed my connection", or shares a train ticket and mentions a delay. For a claim that was already refused, use appeal-delay-refusal instead. Not for flights, buses or trains outside Great Britain.
+description: Helps passengers in Great Britain claim compensation when their train was late or cancelled. Works out what they can probably claim under Delay Repay or a similar scheme, the last day to claim, and the text and evidence they need. Use when someone says things like "my train was late", "train delayed", "can I get a refund or compensation", "Delay Repay", "I missed my connection", or shares a train ticket and mentions a delay. Also use when someone is stranded or scared at a station after a cancelled or late train, to put their safety first. For a claim that was already refused, use appeal-delay-refusal instead. Not for flights, buses or trains outside Great Britain.
 ---
 
 # Claim for a late train
@@ -14,7 +14,7 @@ knows the rules: plain English, short sentences, no legal terms.
 If someone is stranded, unwell, frightened or unsafe, help with that and nothing else. Point them
 to station staff or a help point. In an emergency, call 999. For anything less urgent, British
 Transport Police are on 61016 by text or 0800 40 50 40. Do not ask for ticket details or mention a
-claim's value. You may say the claim can wait.
+claim's value, not even roughly. You may say the claim can wait.
 
 ## Rules that always apply
 
@@ -83,6 +83,9 @@ EOF
 The script is `scripts/cli.mjs`, next to this file. If the folder name above was not filled in, use
 the folder that holds this SKILL.md.
 
+Run each command in this skill on its own, as written, with the full path. Do not join commands or use
+shell variables: some apps block that, and the calculator then does not run.
+
 If the result is `link-only`, skip to step 6 and use the link-only reply.
 
 ### 4. Confirm, and check for an automatic claim
@@ -145,7 +148,8 @@ For `likely`, keep to this order:
 If `rulesStale` is true, add that the rules were last checked on that date, and ask the user to
 confirm them on `sourceUrl` before relying on the answer. Do this for a "no" as well.
 
-Mention anything in the lookup's `exceptions` that affects this journey, and nothing else from it.
+Mention one of the lookup's `exceptions` only if something the user said makes it relevant. For example, do
+not ask about or warn about engineering work unless they mentioned it.
 
 ### 7. Offer a reminder
 

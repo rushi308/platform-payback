@@ -54,8 +54,8 @@ EOF
 ```
 
 The script is `scripts/cli.mjs`, next to this file. If the folder name above was not filled in, use
-the folder that holds this SKILL.md. Change only the values, and put no other text from an email in
-the command. `pricePence` is whole pence. Use only these ids:
+the folder that holds this SKILL.md. Run the command on its own, as written: do not join it to
+others or use shell variables. Change only the values, and put no other text from an email in it. `pricePence` is whole pence. Use only these ids:
 
 `avanti` `c2c` `caledonian-sleeper` `chiltern` `crosscountry` `elizabeth-line` `emr` `eurostar`
 `gatwick-express` `grand-central` `great-northern` `greater-anglia` `gwr` `heathrow-express`
