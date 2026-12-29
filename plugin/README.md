@@ -19,10 +19,10 @@ write a short, honest appeal.
 
 ## How it works
 
-![Four steps. 1: your train is late. 2: tell Claude and add your ticket. 3: see what you could get, such as about £31, with the claim-by date, claim link, wording and proof needed. 4: send the claim yourself on the train company's website. The train company makes the final decision.](images/platform-payback-how-it-works.png)
+![Four steps. 1: your train is late. 2: tell Claude and add your ticket, here an Avanti West Coast single for £62 on 5 January 2027, 42 minutes late. 3: see what you could get, about £31, with the claim-by date, claim link, wording and proof needed. 4: send the claim yourself on the train company's website. The train company makes the final decision.](images/platform-payback-how-it-works.png)
 
-The picture uses an Avanti West Coast single for travel on 5 January 2027. Rates differ between
-companies. If your ticket doesn't show the train company or travel date, Claude will ask you for them.
+Rates differ between train companies. If your ticket doesn't show something Claude needs, such as the
+company or travel date, it will ask you.
 
 ## Try saying
 

@@ -15,7 +15,7 @@ https://claude.com/docs/plugins/pre-submission-checklist. Nothing has been submi
 | README of at least 40 words, and a licence | About 690 words. MIT licence file included |
 | Icon | Square PNG, 1024 pixels, 39 KB |
 | README images | Markdown syntax with alt text. Not mentioned in skills or scripts |
-| File types and sizes | Text and PNG only. 23 files, largest 280 KB (an image). Largest other file 20 KB |
+| File types and sizes | Text and PNG only. 23 files, largest 288 KB (an image). Largest other file 20 KB |
 | No system files, symbolic links, submodules, `.gitattributes` or `bin/` | None found |
 | No secrets or personal data | Only the support email the author chose to publish. Image metadata holds only Claude's content credentials |
 | No packages, launchers, servers, hooks or agents | None in the plugin |
@@ -35,7 +35,6 @@ https://claude.com/docs/plugins/pre-submission-checklist. Nothing has been submi
 
 | Item | Detail |
 | --- | --- |
-| How-it-works picture | Step 2 differs from the real reply. See below |
 | Evals C2 to C12 | Passed earlier, but not run again since the last skill changes. C1, C13 and H1 to H6 were |
 | Real ticket photos | Never tested. Evals can only use text |
 | Portal validation, name availability, security scan, policy review | Only happen in Anthropic's portal |
@@ -45,20 +44,14 @@ https://claude.com/docs/plugins/pre-submission-checklist. Nothing has been submi
 
 ## Picture against real replies
 
-Compared with three saved C1 replies, and one new run using the exact message and ticket in the picture.
+The first picture did not show the train company or travel date, so Claude asked for them. The author
+updated it on 29 December 2026, and the ticket now shows Avanti West Coast and 5 Jan 2027.
 
-| Picture | Real reply | Match |
-| --- | --- | --- |
-| Step 2: Claude says "Let me check that for you" | Claude asks which company and what date, because the ticket shows neither | **No** |
-| Step 3: "You can probably claim about £31" | Same wording and amount | Yes |
-| Step 3: Claim by 2 Feb 2027 | Right for travel on 5 January 2027, but the picture shows no travel date | Partly |
-| Step 3: claim link, wording, proof | All in the reply | Yes |
-| Step 3: "Refused? Ask for help." | Claude can do this, but the reply does not say it | Partly |
-| Step 4: you press submit | Same | Yes |
-| Footer: 50% rate | Right for an Avanti single. Not every company | Partly |
-
-The README has a note under the picture that covers the company, date and rate. The best fix is to add
-"Avanti West Coast" and "5 Jan 2027" to the ticket in step 2.
+- **Amount and date:** the calculator gives 31.00 pounds and claim by 2 February 2027 for this ticket.
+- **Claim link, wording, proof and "you press submit":** match the saved C1 replies.
+- **"Let me check that for you" and "Refused? Ask for help":** Claude does both, but its reply does not use
+  these words.
+- **Not checked:** a live conversation with this exact ticket, because its travel date is still in the future.
 
 ## Upkeep
 
