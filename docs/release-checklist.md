@@ -10,7 +10,7 @@ and the portal has not been run on the new version yet.
 
 | Item | Evidence |
 | --- | --- |
-| `npm run check:release` | 37 tests pass, 29 companies, 11 verified, no stale rules, shipped files match the source |
+| `npm run check:release` | 38 tests pass, 29 companies, 11 verified, no stale rules, shipped files match the source |
 | Acceptance tests A1 to A10 | Part of the tests. They check the calculator, which is now the answer key and not in the plugin |
 | Evals without scripts | 68 of 69 runs passed. Every amount and date was right. See evals.md for the one failure |
 | `claude plugin validate ./plugin` | Passed. Also with `--strict --profile directory` |

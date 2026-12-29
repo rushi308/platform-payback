@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Operator } from "../src/types.mts";
 import { root } from "../tools/paths.mts";
@@ -36,8 +36,14 @@ test("README images and the icon exist and have alt text", () => {
 
 test("listing links point to pages that exist in this repository", () => {
   const manifest = JSON.parse(readFileSync(`${root}plugin/.claude-plugin/plugin.json`, "utf8")) as Record<string, string>;
-  for (const key of ["documentationUrl", "supportUrl", "privacyPolicyUrl"]) {
+  for (const key of ["supportUrl", "privacyPolicyUrl"]) {
     const [, path] = manifest[key]?.split(`${manifest.repository}/blob/main/`) ?? [];
     assert.ok(path && existsSync(`${root}${path}`), key);
   }
+});
+
+test("plugin.json names no file in the plugin, because the directory treats that as running it", () => {
+  const manifest = readFileSync(`${root}plugin/.claude-plugin/plugin.json`, "utf8");
+  const files = readdirSync(`${root}plugin`, { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
+  for (const { name } of files.filter((f) => f.name.includes("."))) assert.ok(!manifest.includes(name), name);
 });
