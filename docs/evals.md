@@ -33,3 +33,10 @@ look, not a measurement. Total cost, including re-runs: 5.10 US dollars at list 
 - C5b: said 60 to 119 minutes pays 50% of a single or 25% of a return. Avanti pays 100% and 50%.
 
 These were not what the cases were testing, so the scores do not show them.
+
+## Changed since this check, not yet re-run
+
+- When every fact is clear, the claim skill now gives the estimate straight away and shows the facts it
+  used. C1's marking rule was updated to expect that.
+- The appeal skill now knows eight companies' appeal routes and Transport for Wales's one-month limit.
+  C13 was added to test it.

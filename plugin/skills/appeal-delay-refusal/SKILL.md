@@ -92,9 +92,9 @@ brackets. Keep it under about 150 words, polite and factual. Include:
 - why the reason given does not fit, or what they are correcting
 - a request to look at the claim again
 
-Then list the evidence to attach, and say how to send it: usually the link in the refusal email, or
-their account on the company's claim site. Suggest they do it soon, because some companies set a time
-limit for appeals.
+Then list the evidence to attach, and say how to send it. Read `references/company-appeals.md` for the
+company's own route and any time limit. If there is a limit, say so clearly near the top of your reply,
+and work out from the date of the refusal whether it is close. If you do not know that date, ask.
 
 ### 6. If the company still says no
 

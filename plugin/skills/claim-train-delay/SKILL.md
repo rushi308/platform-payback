@@ -88,18 +88,22 @@ shell variables: some apps block that, and the calculator then does not run.
 
 If the result is `link-only`, skip to step 6 and use the link-only reply.
 
-### 4. Confirm, and check for an automatic claim
+### 4. Decide whether to check anything first
 
-Repeat the facts in one line and ask for a quick yes:
+**If every fact is clear, do not stop to ask.** Go straight to step 5. The reply shows the facts you
+used, so the user can correct them.
 
-> Avanti single, £62, 5 January 2027, 42 minutes late at Manchester. Is that right?
+**Ask for a quick yes first only if a fact is uncertain:** you could hardly read it, you had to choose
+between two possible values, or the user's words and the ticket disagree. Ask about that fact only.
 
-If `automaticClaims` is not null and could apply to this ticket, ask in the same message whether
-they signed up for it. If they did, do not prepare a second claim. Tell them to wait for the
-company's email first, how long that usually takes if the lookup says so, and to come back if
-nothing arrives. Mention that the claim still has a deadline.
+**Automatic claims.** Look at `automaticClaims` in the lookup:
 
-If the user has already confirmed the facts, do not ask again.
+- The user says they signed up: do not prepare a second claim. Tell them to wait for the company's
+  email first, how long that usually takes if the lookup says so, and to come back if nothing arrives.
+  Give the claim-by date as a backstop.
+- It could cover this ticket, and they have not said: answer anyway, and add one line before the next
+  step, such as "If you signed up for Avanti's automatic claims, wait for their email instead."
+- It is null, they said no, or it cannot cover this ticket: do not mention it.
 
 ### 5. Run the calculator
 
@@ -139,7 +143,7 @@ any seconds. Dates are YYYY-MM-DD.
 
 For `likely`, keep to this order:
 
-1. The likely amount.
+1. The likely amount, then the facts you used in one line, inviting a correction.
 2. The claim-by date.
 3. The next step, with `claimUrl` as the one link.
 4. Text to copy, and the evidence to have ready.
@@ -161,7 +165,10 @@ it as `claim-reminder.ics` where the user can download it.
 
 **Likely**
 
-> You can probably claim about **£31**. Claim by **2 February 2027**.
+> You can probably claim about **£31**. I've used an Avanti single, £62, 42 minutes late on 5 January
+> 2027. Tell me if any of that is wrong.
+>
+> Claim by **2 February 2027**.
 >
 > **Next step:** fill in Avanti's form at https://delayrepay.avantiwestcoast.co.uk/
 >
